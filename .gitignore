@@ -27,6 +27,9 @@ backend/shopintent_local_db.sql
 backend/ShopIntent.Api/TestData/*.csv
 backend/ShopIntent.Api/TestData/bad/
 
+# Local UI zip archive (extracted screens are tracked under ui/figma/)
+ui/*.zip
+
 # Local docs, proposals, notebooks, and root helper scripts (kept locally only)
 /AI Proposal (1).pdf
 /AI Proposal (1).pptx
