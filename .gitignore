@@ -26,3 +26,21 @@ backend/shopintent_local_db.sql
 # Generated test CSVs
 backend/ShopIntent.Api/TestData/*.csv
 backend/ShopIntent.Api/TestData/bad/
+
+# Local docs, proposals, notebooks, and root helper scripts (kept locally only)
+/AI Proposal (1).pdf
+/AI Proposal (1).pptx
+/DEPLOY.md
+/DEVIATIONS.md
+/EDA_fixed.ipynb
+/FRONTEND_API_DOCS.md
+/HANDOFF.md
+/PROGRESS.md
+/Project_Discussion_Guide.pdf
+/ShopIntent Backend Implementation Plan (A to Z).pdf
+/export_artifacts.py
+/features.py
+/modeling_fixed.2.ipynb
+/openapi.json
+/reconcile.py
+/test_api.py
