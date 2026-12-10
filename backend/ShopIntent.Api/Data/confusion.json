@@ -1,0 +1,28 @@
+{
+ "models": [
+  {
+   "name": "Logistic Regression",
+   "threshold": 0.40671390422766024,
+   "tn": 82100,
+   "fp": 2425,
+   "fn": 5766,
+   "tp": 9708
+  },
+  {
+   "name": "Random Forest",
+   "threshold": 0.3197466957386114,
+   "tn": 82131,
+   "fp": 2394,
+   "fn": 3728,
+   "tp": 11746
+  },
+  {
+   "name": "XGBoost",
+   "threshold": 0.3708265423774719,
+   "tn": 82091,
+   "fp": 2434,
+   "fn": 3319,
+   "tp": 12155
+  }
+ ]
+}

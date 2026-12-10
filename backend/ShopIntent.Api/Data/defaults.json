@@ -1,0 +1,93 @@
+{
+ "defaults": {
+  "Administrative": 2.0,
+  "Administrative_Duration": 79.60250537636125,
+  "Informational": 0.0,
+  "Informational_Duration": 33.985127675271386,
+  "ProductRelated": 31.0,
+  "ProductRelated_Duration": 1168.3359424693633,
+  "BounceRates": 0.017175396353542274,
+  "ExitRates": 0.038542234262402914,
+  "PageValues": 3.0367212116668885,
+  "SpecialDay": 0.0,
+  "OperatingSystems": 2,
+  "Browser": 1,
+  "Region": 1,
+  "TrafficType": 1
+ },
+ "ranges": {
+  "Administrative": {
+   "min": 0.0,
+   "p50": 2.0,
+   "p99": 10.0,
+   "max": 20.0
+  },
+  "Administrative_Duration": {
+   "min": 0.0,
+   "p50": 79.60250537636125,
+   "p99": 500.24235970572335,
+   "max": 1179.0882094128174
+  },
+  "Informational": {
+   "min": 0.0,
+   "p50": 0.0,
+   "p99": 4.0,
+   "max": 7.0
+  },
+  "Informational_Duration": {
+   "min": 0.0,
+   "p50": 33.985127675271386,
+   "p99": 369.13225186868624,
+   "max": 801.2037923911084
+  },
+  "ProductRelated": {
+   "min": 0.0,
+   "p50": 31.0,
+   "p99": 143.0,
+   "max": 299.0
+  },
+  "ProductRelated_Duration": {
+   "min": 0.0,
+   "p50": 1168.3359424693633,
+   "p99": 5856.94930245733,
+   "max": 12125.67389653455
+  },
+  "BounceRates": {
+   "min": 0.0,
+   "p50": 0.017175396353542274,
+   "p99": 0.14289604776664377,
+   "max": 0.2
+  },
+  "ExitRates": {
+   "min": 0.0,
+   "p50": 0.038542234262402914,
+   "p99": 0.16352232965355842,
+   "max": 0.2
+  },
+  "PageValues": {
+   "min": 0.0,
+   "p50": 3.0367212116668885,
+   "p99": 80.56836600154193,
+   "max": 191.9076347972832
+  }
+ },
+ "known": {
+  "Month": [
+   "Aug",
+   "Dec",
+   "Feb",
+   "Jul",
+   "June",
+   "Mar",
+   "May",
+   "Nov",
+   "Oct",
+   "Sep"
+  ],
+  "VisitorType": [
+   "New_Visitor",
+   "Other",
+   "Returning_Visitor"
+  ]
+ }
+}

@@ -1,0 +1,141 @@
+@host = http://localhost:5287
+
+### 1) Register
+# @name register
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "fullName": "Zakarya Keshta", "storeName": "TechZone Store", "email": "z@techzone.co", "password": "Test@1234", "acceptTerms": true }
+
+### 2) Login
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "z@techzone.co", "password": "Test@1234", "rememberMe": true }
+
+### 3) Me
+GET {{host}}/api/auth/me
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### 4) Refresh
+POST {{host}}/api/auth/refresh
+Content-Type: application/json
+
+{ "refreshToken": "{{login.response.body.$.refreshToken}}" }
+
+### 5) Forgot password (Console provider logs the 6-digit code in API output)
+POST {{host}}/api/auth/forgot-password
+Content-Type: application/json
+
+{ "email": "z@techzone.co" }
+
+### 6) Verify reset code (replace 123456 with the code from the API log)
+# @name verify
+POST {{host}}/api/auth/verify-reset-code
+Content-Type: application/json
+
+{ "email": "z@techzone.co", "code": "123456" }
+
+### 7) Reset password
+POST {{host}}/api/auth/reset-password
+Content-Type: application/json
+
+{ "email": "z@techzone.co", "resetToken": "{{verify.response.body.$.resetToken}}", "newPassword": "NewPass#2026", "confirmPassword": "NewPass#2026" }
+
+### 8) Sample & Dashboard
+# @name latest
+GET {{host}}/api/batches/latest
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### 9) Latest Summary
+GET {{host}}/api/batches/{{latest.response.body.$.id}}/summary
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### 10) Validate CSV (bad file, no save)
+POST {{host}}/api/batches/validate
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="bad_visitor_type.csv"
+Content-Type: text/csv
+
+< ./TestData/bad/bad_visitor_type.csv
+--WebAppBoundary--
+
+### 11) Upload CSV (requires ml-service running on port 8000)
+# @name upload
+POST {{host}}/api/batches
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="test_sessions.csv"
+Content-Type: text/csv
+
+< ./TestData/test_sessions.csv
+--WebAppBoundary--
+
+### 12) Uploaded Batch Summary
+GET {{host}}/api/batches/{{upload.response.body.$.batchId}}/summary
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### 13) Sessions Table (predicted buyers, sorted descending)
+GET {{host}}/api/batches/{{upload.response.body.$.batchId}}/sessions?prediction=buy&sort=probability_desc&page=1&pageSize=25
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### 14) Export Results CSV
+GET {{host}}/api/batches/{{upload.response.body.$.batchId}}/export
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### 15) Single Visit Prediction
+POST {{host}}/api/predict/single
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "date": "2026-11-27", "visitorType": "Returning_Visitor", "productRelated": 35, "productRelated_Duration": 1250.8, "bounceRates": 0.01, "exitRates": 0.03, "pageValues": 18.5 }
+
+### 16) What-If Simulator
+POST {{host}}/api/predict/whatif
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "baseline": { "date": "2026-11-27", "visitorType": "Returning_Visitor", "productRelated": 35, "productRelated_Duration": 1250.8, "bounceRates": 0.01, "exitRates": 0.03, "pageValues": 18.5 },
+  "simulated": { "date": "2026-11-27", "visitorType": "Returning_Visitor", "productRelated": 35, "productRelated_Duration": 1250.8, "bounceRates": 0.01, "exitRates": 0.03, "pageValues": 18.5 }
+}
+
+### 17) Meta, Columns, Defaults, Sample, Template
+GET {{host}}/api/meta
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+GET {{host}}/api/columns
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+GET {{host}}/api/reference/defaults
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+GET {{host}}/api/sample?take=5
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+GET {{host}}/api/template.csv
+
+### 18) Models & Insights
+GET {{host}}/api/models/performance
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+GET {{host}}/api/models/feature-importance
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+GET {{host}}/api/insights/behavior
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### 19) Health
+GET {{host}}/api/health

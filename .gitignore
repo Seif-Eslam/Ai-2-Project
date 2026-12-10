@@ -1,0 +1,28 @@
+# IDE & Python caches
+.idea/
+.venv/
+ml-service/.venv/
+ml-service/__pycache__/
+__pycache__/
+*.pyc
+
+# Large raw datasets & duplicate root artifacts
+cleaned_data.csv
+online_shoppers.csv
+/pipe.pkl
+artifacts/
+
+# Old prototype archive/folder (real frontend is in /frontend)
+Front-end/
+
+# .NET build/publish outputs, secrets & local DB dump
+backend/**/bin/
+backend/**/obj/
+backend/**/publish/
+backend/**/appsettings.Production.json
+backend/shopintent_local_db.sql
+*.pfx
+
+# Generated test CSVs
+backend/ShopIntent.Api/TestData/*.csv
+backend/ShopIntent.Api/TestData/bad/

@@ -1,0 +1,66 @@
+{
+ "model": "XGBoost",
+ "method": "tree feature_importances_",
+ "items": [
+  {
+   "feature": "PageValues",
+   "importance": 0.3677652615180129
+  },
+  {
+   "feature": "Month",
+   "importance": 0.19803464752659222
+  },
+  {
+   "feature": "BounceRates",
+   "importance": 0.10419291000114714
+  },
+  {
+   "feature": "VisitorType",
+   "importance": 0.07654171597286866
+  },
+  {
+   "feature": "ExitRates",
+   "importance": 0.06679654166396781
+  },
+  {
+   "feature": "TotalPages",
+   "importance": 0.037524175611855747
+  },
+  {
+   "feature": "SpecialDay",
+   "importance": 0.03009982576843153
+  },
+  {
+   "feature": "ProductRelated",
+   "importance": 0.02324812202948285
+  },
+  {
+   "feature": "Informational",
+   "importance": 0.014788069648747189
+  },
+  {
+   "feature": "Administrative",
+   "importance": 0.014247119249202446
+  },
+  {
+   "feature": "Informational_Duration",
+   "importance": 0.009481200207129517
+  },
+  {
+   "feature": "Weekend",
+   "importance": 0.008465771633342837
+  },
+  {
+   "feature": "Administrative_Duration",
+   "importance": 0.006231542948080184
+  },
+  {
+   "feature": "TotalTime",
+   "importance": 0.006049572740025574
+  },
+  {
+   "feature": "Browser",
+   "importance": 0.00582605715832604
+  }
+ ]
+}

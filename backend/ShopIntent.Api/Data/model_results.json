@@ -1,0 +1,54 @@
+{
+ "best": "XGBoost",
+ "baselineAccuracy": 0.8452584525845258,
+ "split": {
+  "train": 799992,
+  "val": 99999,
+  "test": 99999,
+  "testBuyers": 15474
+ },
+ "models": [
+  {
+   "name": "Logistic Regression",
+   "isBest": false,
+   "threshold": 0.4067,
+   "valF1": 0.7041,
+   "test": {
+    "accuracy": 0.9181,
+    "precision": 0.8001,
+    "recall": 0.6274,
+    "f1": 0.7033,
+    "rocAuc": 0.9176,
+    "prAuc": 0.7929
+   }
+  },
+  {
+   "name": "Random Forest",
+   "isBest": false,
+   "threshold": 0.3197,
+   "valF1": 0.7921,
+   "test": {
+    "accuracy": 0.9388,
+    "precision": 0.8307,
+    "recall": 0.7591,
+    "f1": 0.7933,
+    "rocAuc": 0.9639,
+    "prAuc": 0.8877
+   }
+  },
+  {
+   "name": "XGBoost",
+   "isBest": true,
+   "threshold": 0.3708,
+   "valF1": 0.8083,
+   "test": {
+    "accuracy": 0.9425,
+    "precision": 0.8332,
+    "recall": 0.7855,
+    "f1": 0.8086,
+    "rocAuc": 0.9701,
+    "prAuc": 0.9024
+   }
+  }
+ ]
+}
