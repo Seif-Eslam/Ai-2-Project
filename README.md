@@ -1,6 +1,11 @@
 # ShopIntent
 
-Predicting Online Shopper Purchase Intention (`ASP.NET Core 9` + `SQL Server` + `FastAPI`).
+Predicting Online Shopper Purchase Intention (`ASP.NET Core 9` + `SQL Server` + `FastAPI` + same-origin SPA in `frontend/`).
+
+## Live Deployment
+- **Web App & API:** https://shopintent-api.runasp.net/
+- **Swagger UI:** https://shopintent-api.runasp.net/swagger
+- **Health Check:** https://shopintent-api.runasp.net/api/health
 
 ## Implemented Scope
 Phases **1–7 & 9** (Plan Sections 3–9 & 11) are implemented and verified:
