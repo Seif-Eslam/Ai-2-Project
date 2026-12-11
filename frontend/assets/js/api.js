@@ -22,7 +22,10 @@ export const session = {
     localStorage.removeItem(KEY); sessionStorage.removeItem(KEY);
     store.setItem(KEY, JSON.stringify(auth));
   },
-  clear() { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); },
+  clear() {
+    localStorage.removeItem(KEY); sessionStorage.removeItem(KEY);
+    localStorage.removeItem("shopintent.batch"); localStorage.removeItem("shopintent.visit");
+  },
 };
 
 let refreshing = null;

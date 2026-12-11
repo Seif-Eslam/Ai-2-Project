@@ -45,7 +45,7 @@ export default async function upload(el, ctx) {
       ${mine.length ? html`<div class="table-wrap"><table><thead><tr><th>File</th><th>Uploaded</th><th class="r">Rows</th><th>Model</th><th></th></tr></thead><tbody>
         ${mine.map((b) => html`<tr><td><b>${b.fileName}</b></td><td>${fmt.date(b.uploadedAt)}</td><td class="r num">${fmt.int(b.rowCount)}</td><td>${b.modelName}</td>
           <td class="r"><button class="btn sm" data-open="${b.id}">Open</button> <button class="btn sm danger" data-del="${b.id}" aria-label="Delete">${icon.trash(15)}</button></td></tr>`)}
-      </tbody></table></div>` : html`<p class="muted">No uploads yet. Try the template, or explore the sample batch on the dashboard.</p>`}
+      </tbody></table></div>` : html`<p class="muted">No uploads yet. Upload a CSV file above or download the template to get started.</p>`}
     </div>`;
 
   const input = $("#file", el), drop = $("#drop", el);

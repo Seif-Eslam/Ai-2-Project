@@ -5,7 +5,7 @@ import { batchPicker, wirePicker } from "./dashboard.js";
 
 export default async function results(el, ctx) {
   const { list, batch } = await currentBatch();
-  if (!batch) { el.innerHTML = html`<div class="card empty">No batches yet. <a href="#/upload">Upload a CSV</a>.</div>`; return; }
+  if (!batch) { el.innerHTML = html`<div class="card empty"><h2>No results yet</h2><p class="mt">Upload a CSV file to score visitor sessions and view predictions.</p><a class="btn primary mt" href="#/upload">${icon.upload(15)} Upload CSV</a></div>`; return; }
   const params = new URLSearchParams(location.hash.split("?")[1] || "");
   const st = { page: 1, pageSize: 25, prediction: "all", segment: params.get("segment") || "all", q: "", sort: "probability_desc" };
   const sum = await api(`/api/batches/${batch.id}/summary`);

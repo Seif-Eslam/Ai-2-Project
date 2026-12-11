@@ -15,7 +15,7 @@ export function wirePicker(el, onChange) {
 
 export default async function dashboard(el, ctx) {
   const { list, batch } = await currentBatch();
-  if (!batch) { el.innerHTML = html`<div class="card empty"><h2>No data yet</h2><p class="mt"><a href="#/upload">Upload a CSV</a> to get started.</p></div>`; return; }
+  if (!batch) { el.innerHTML = html`<div class="card empty"><h2>No data yet</h2><p class="mt">Upload a CSV file of visitor sessions to view your store's statistics and charts.</p><a class="btn primary mt" href="#/upload">${icon.upload(15)} Upload CSV</a></div>`; return; }
   const s = await api(`/api/batches/${batch.id}/summary`);
   if (!ctx.isCurrent()) return;
   const t = s.totals, seg = s.segments, m = s.sessionsPerMonth, v = s.byVisitorType;

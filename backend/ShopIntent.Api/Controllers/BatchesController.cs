@@ -18,7 +18,7 @@ public class BatchesController(AppDbContext db, CsvIngestService ingest, MlClien
     Task<UploadBatch?> FindAsync(int id, CancellationToken ct)
     {
         var uid = Uid;
-        return db.Batches.AsNoTracking().FirstOrDefaultAsync(b => b.Id == id && (b.IsSample || b.UserId == uid), ct);
+        return db.Batches.AsNoTracking().FirstOrDefaultAsync(b => b.Id == id && b.UserId == uid, ct);
     }
 
     static object Info(UploadBatch b) => new
@@ -144,8 +144,7 @@ public class BatchesController(AppDbContext db, CsvIngestService ingest, MlClien
     {
         var uid = Uid;
         var b = await db.Batches.AsNoTracking().Where(x => x.UserId == uid)
-                    .OrderByDescending(x => x.UploadedAt).ThenByDescending(x => x.Id).FirstOrDefaultAsync(ct)
-                ?? await db.Batches.AsNoTracking().FirstOrDefaultAsync(x => x.IsSample, ct);
+            .OrderByDescending(x => x.UploadedAt).ThenByDescending(x => x.Id).FirstOrDefaultAsync(ct);
         return b is null ? Problems.Make(404, "batch_not_found", "No data available yet.") : Ok(Info(b));
     }
 
