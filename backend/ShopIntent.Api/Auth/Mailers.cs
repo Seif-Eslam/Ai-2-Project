@@ -25,8 +25,11 @@ public class SmtpMailer(IOptions<EmailOptions> opt) : IMailer
         msg.Subject = subject;
         msg.Body = new MimeKit.TextPart("plain") { Text = body };
 
-        using var client = new MailKit.Net.Smtp.SmtpClient();
-        await client.ConnectAsync(o.Host, o.Port, MailKit.Security.SecureSocketOptions.StartTls, ct);
+        using var client = new MailKit.Net.Smtp.SmtpClient { Timeout = 15000 };
+        var sec = o.Port == 465
+            ? MailKit.Security.SecureSocketOptions.SslOnConnect
+            : MailKit.Security.SecureSocketOptions.StartTls;
+        await client.ConnectAsync(o.Host, o.Port, sec, ct);
         await client.AuthenticateAsync(o.User, o.Password, ct);
         await client.SendAsync(msg, ct);
         await client.DisconnectAsync(true, ct);

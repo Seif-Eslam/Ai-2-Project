@@ -59,8 +59,7 @@ export function login(root, go) {
       <label class="check"><input type="checkbox" name="remember" checked> Keep me signed in for 30 days</label>
       <button class="btn primary block" type="submit">Sign in</button>
     </form>
-    <p class="auth-foot">New to ShopIntent? <a href="#/register">Create account</a></p>
-    <p class="auth-foot small">Demo: <code>demo@shopintent.test</code> · <code>Demo@1234</code></p>`);
+    <p class="auth-foot">New to ShopIntent? <a href="#/register">Create account</a></p>`);
   wire(root);
   $("form", root).addEventListener("submit", async (ev) => {
     ev.preventDefault();

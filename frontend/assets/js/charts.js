@@ -47,7 +47,7 @@ export function bars({ labels, values, color = PALETTE[0], height = 240, fmtV = 
 /** Grouped bars: series = [{name, values, color}] */
 export function groupedBars({ labels, series, height = 240, fmtV = fmt.pct, percent = true, width = 640 }) {
   const W = width, H = height, pad = { t: 14, r: 12, b: 28, l: 46 };
-  const max = niceMax(Math.max(...series.flatMap((s) => s.values)));
+  const max = niceMax(Math.max(...series.flatMap((s) => s.values), 0));
   const iw = (W - pad.l - pad.r) / labels.length, gw = iw * 0.74, bw = gw / series.length;
   let s = frame(W, H, pad, max, percent ? (v) => fmt.pct(v, 0) : short);
   labels.forEach((lab, i) => {
@@ -64,7 +64,7 @@ export function groupedBars({ labels, series, height = 240, fmtV = fmt.pct, perc
 /** Category line chart: series = [{name, values, color}] */
 export function lines({ labels, series, height = 240, percent = true, area = false, width = 640 }) {
   const W = width, H = height, pad = { t: 14, r: 16, b: 28, l: 46 };
-  const max = niceMax(Math.max(...series.flatMap((s) => s.values)));
+  const max = niceMax(Math.max(...series.flatMap((s) => s.values), 0));
   const step = (W - pad.l - pad.r) / Math.max(labels.length - 1, 1);
   const X = (i) => pad.l + step * i, Y = (v) => H - pad.b - ((H - pad.t - pad.b) * v) / max;
   let s = frame(W, H, pad, max, percent ? (v) => fmt.pct(v, 0) : short);

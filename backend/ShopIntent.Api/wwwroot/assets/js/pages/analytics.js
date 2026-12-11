@@ -1,43 +1,59 @@
+import { api } from "../api.js";
 import { bars, groupedBars, hbars, legend, lines, PALETTE, roc } from "../charts.js";
-import { $, $$, fmt, html, raw } from "../ui.js";
+import { $, $$, fmt, html, icon, raw } from "../ui.js";
 import { cached } from "../store.js";
 
 const VT = { New_Visitor: "#16a34a", Other: "#f59e0b", Returning_Visitor: "#5046e5" };
 
 // ------------------------------------------------------------------ behavior insights
 export async function insights(el, ctx) {
-  const d = await cached("/api/insights/behavior");
+  let d;
+  try {
+    d = await api("/api/insights/behavior");
+  } catch (e) {
+    if (e?.status === 404) {
+      if (!ctx.isCurrent()) return;
+      el.innerHTML = html`<div class="card empty"><h2>No behavior insights yet</h2><p class="mt">Upload a CSV file of visitor sessions to analyze your store's conversion patterns.</p><a class="btn primary mt" href="#/upload">${icon.upload(15)} Upload CSV</a></div>`;
+      return;
+    }
+    throw e;
+  }
   if (!ctx.isCurrent()) return;
   const m = d.byMonth, v = d.byVisitorType;
-  const peak = m.labels[m.rate.indexOf(Math.max(...m.rate))];
+  const peakIdx = m.rate.length ? m.rate.indexOf(Math.max(...m.rate)) : -1;
+  const peak = peakIdx >= 0 ? m.labels[peakIdx] : "—";
+  const peakRate = peakIdx >= 0 ? m.rate[peakIdx] : 0;
+  const pvLift = d.byPageValues && (d.byPageValues.rate[0] > 0 || d.byPageValues.rate[1] > 0)
+    ? `${(d.byPageValues.rate[1] / Math.max(d.byPageValues.rate[0], 0.001)).toFixed(1)}×`
+    : "—";
   el.innerHTML = html`
-    <div class="page-head"><div><h1>Behavior insights</h1><p>What the historical data (${fmt.int(d.totals.sessions)} sessions, ${fmt.pct(d.totals.purchaseRate)} bought) tells us about who buys.</p></div></div>
+    <div class="page-head"><div><h1>Behavior insights</h1><p>What your uploaded sessions (${fmt.int(d.totals.sessions)} sessions, ${fmt.pct(d.totals.purchaseRate)} predicted to buy) show about who buys.</p></div></div>
     <div class="grid g4">
       <div class="card kpi"><div class="label">Sessions analysed</div><div class="value">${fmt.int(d.totals.sessions)}</div></div>
-      <div class="card kpi"><div class="label">Purchase rate</div><div class="value">${fmt.pct(d.totals.purchaseRate)}</div><div class="sub">${fmt.int(d.totals.buyers)} buyers · imbalanced classes</div></div>
-      <div class="card kpi"><div class="label">Best converting month</div><div class="value">${peak}</div><div class="sub">${fmt.pct(Math.max(...m.rate))} purchase rate</div></div>
+      <div class="card kpi"><div class="label">Predicted buyer rate</div><div class="value">${fmt.pct(d.totals.purchaseRate)}</div><div class="sub">${fmt.int(d.totals.buyers)} predicted buyers</div></div>
+      <div class="card kpi"><div class="label">Best converting month</div><div class="value">${peak}</div><div class="sub">${fmt.pct(peakRate)} buyer rate</div></div>
       ${d.byPageValues
-        ? html`<div class="card kpi"><div class="label">Page value effect</div><div class="value">${(d.byPageValues.rate[1] / Math.max(d.byPageValues.rate[0], 0.001)).toFixed(0)}×</div><div class="sub">buy rate when PageValues &gt; 0</div></div>`
-        : html`<div class="card kpi"><div class="label">Weekend purchase rate</div><div class="value">${fmt.pct(d.byWeekend.rate[1])}</div><div class="sub">vs ${fmt.pct(d.byWeekend.rate[0])} weekday</div></div>`}
+        ? html`<div class="card kpi"><div class="label">Page value effect</div><div class="value">${pvLift}</div><div class="sub">buy rate when PageValues &gt; 0</div></div>`
+        : html`<div class="card kpi"><div class="label">Weekend buyer rate</div><div class="value">${fmt.pct(d.byWeekend.rate[1])}</div><div class="sub">vs ${fmt.pct(d.byWeekend.rate[0])} weekday</div></div>`}
     </div>
     <div class="grid g2 mt">
-      <div class="card"><div class="card-head"><div><h2>Traffic & conversion by month</h2><p>Bars: sessions · line: purchase rate</p></div></div>
-        ${raw(bars({ labels: m.labels, values: m.sessions, line: m.rate, lineName: "Purchase rate", name: "Sessions", width: 560 }))}
-        <p class="muted small mt">May and November bring the most traffic, but November converts far better (holiday shopping). Jan and Apr are missing from the data.</p></div>
-      <div class="card"><div class="card-head"><div><h2>Purchase rate by visitor type and month</h2></div></div>
-        ${raw(groupedBars({ labels: d.byMonthVisitor.labels, series: Object.entries(d.byMonthVisitor.series).map(([k, vals]) => ({ name: k.replace("_", " "), values: vals, color: VT[k] })), width: 560 }))}
-        ${raw(legend(Object.keys(VT).map((k) => ({ label: k.replace("_", " "), color: VT[k] }))))}</div>
-      <div class="card"><div class="card-head"><div><h2>Visitor type</h2><p>New visitors are fewer but convert more often</p></div></div>
-        ${raw(bars({ labels: v.labels.map((x) => x.replace("_", " ")), values: v.rate, fmtV: fmt.pct, color: "#16a34a", name: "Purchase rate", height: 240, width: 520 }))}
-        <div class="stat-list mt">${v.labels.map((l, i) => html`<div><span>${l.replace("_", " ")}</span><span class="muted num">${fmt.int(v.sessions[i])} sessions (${fmt.pct(v.sessions[i] / d.totals.sessions)})</span></div>`)}</div></div>
+      <div class="card"><div class="card-head"><div><h2>Traffic & conversion by month</h2><p>Bars: sessions · line: predicted buyer rate</p></div></div>
+        ${raw(bars({ labels: m.labels, values: m.sessions, line: m.rate, lineName: "Buyer rate", name: "Sessions", width: 560 }))}
+        <p class="muted small mt">Monthly session volume and predicted buyer rate across your uploaded CSV.</p></div>
+      <div class="card"><div class="card-head"><div><h2>Buyer rate by visitor type and month</h2></div></div>
+        ${raw(groupedBars({ labels: d.byMonthVisitor.labels, series: Object.entries(d.byMonthVisitor.series).map(([k, vals]) => ({ name: k.replace("_", " "), values: vals, color: VT[k] || PALETTE[0] })), width: 560 }))}
+        ${raw(legend(Object.keys(d.byMonthVisitor.series).map((k) => ({ label: k.replace("_", " "), color: VT[k] || PALETTE[0] }))))}</div>
+      <div class="card"><div class="card-head"><div><h2>Visitor type</h2><p>Session share and predicted buyer rate by visitor segment</p></div></div>
+        ${raw(bars({ labels: v.labels.map((x) => x.replace("_", " ")), values: v.rate, fmtV: fmt.pct, color: "#16a34a", name: "Buyer rate", height: 240, width: 520 }))}
+        <div class="stat-list mt">${v.labels.map((l, i) => html`<div><span>${l.replace("_", " ")}</span><span class="muted num">${fmt.int(v.sessions[i])} sessions (${fmt.pct(v.sessions[i] / Math.max(d.totals.sessions, 1))})</span></div>`)}</div></div>
       <div class="card"><div class="card-head"><div><h2>Closeness to a special day</h2><p>Valentine's Day / Mother's Day proximity</p></div></div>
-        ${raw(lines({ labels: d.bySpecialDay.labels, series: [{ name: "Purchase rate", values: d.bySpecialDay.rate, color: "#5046e5" }], area: true, height: 240, width: 520 }))}
-        <p class="muted small mt">Counter-intuitively, sessions right before a special day convert <b>less</b>: people browse for gift ideas and buy later.</p></div>
+        ${raw(lines({ labels: d.bySpecialDay.labels, series: [{ name: "Buyer rate", values: d.bySpecialDay.rate, color: "#5046e5" }], area: true, height: 240, width: 520 }))}
+        <p class="muted small mt">Predicted buyer rate grouped by SpecialDay proximity derived from session dates.</p></div>
       <div class="card"><div class="card-head"><div><h2>Weekday vs weekend</h2></div></div>
-        ${raw(bars({ labels: d.byWeekend.labels, values: d.byWeekend.rate, fmtV: fmt.pct, color: "#0ea5e9", name: "Purchase rate", height: 220, width: 520 }))}
+        ${raw(bars({ labels: d.byWeekend.labels, values: d.byWeekend.rate, fmtV: fmt.pct, color: "#0ea5e9", name: "Buyer rate", height: 220, width: 520 }))}
         <div class="stat-list mt">${d.byWeekend.labels.map((l, i) => html`<div><span>${l}</span><span class="muted num">${fmt.int(d.byWeekend.sessions[i])} sessions</span></div>`)}</div></div>
-      ${d.byPageValues ? html`<div class="card"><div class="card-head"><div><h2>Page value</h2><p>The single strongest signal</p></div></div>
-        ${raw(bars({ labels: d.byPageValues.labels, values: d.byPageValues.rate, fmtV: fmt.pct, color: "#a855f7", name: "Purchase rate", height: 220, width: 520 }))}
+      ${d.byPageValues ? html`<div class="card"><div class="card-head"><div><h2>Page value</h2><p>Sessions with PageValues = 0 vs &gt; 0</p></div></div>
+        ${raw(bars({ labels: d.byPageValues.labels, values: d.byPageValues.rate, fmtV: fmt.pct, color: "#a855f7", name: "Buyer rate", height: 220, width: 520 }))}
         <div class="stat-list mt">${d.byPageValues.labels.map((l, i) => html`<div><span>${l}</span><span class="muted num">${fmt.int(d.byPageValues.sessions[i])} sessions</span></div>`)}</div></div>` : ""}
     </div>`;
 }
